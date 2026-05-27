@@ -1,0 +1,21 @@
+joint_limits:
+  joint_0_base_yaw:
+    min_position: -3.14
+    max_position: 3.14
+    max_velocity: 2.5
+    max_effort: 3.5
+  joint_1_shoulder_pitch:
+    min_position: -3.14
+    max_position: 3.14
+    max_velocity: 2.5
+    max_effort: 5.0
+  joint_2_elbow_pitch:
+    min_position: -3.14
+    max_position: 3.14
+    max_velocity: 2.5
+    max_effort: 4.5
+  joint_3_wrist_pitch:
+    min_position: -3.14
+    max_position: 3.14
+    max_velocity: 3.0
+    max_effort: 3.0

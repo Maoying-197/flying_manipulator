@@ -1,0 +1,36 @@
+# Python / ROS generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ROS 2 / colcon build products
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Simulation and training runtime outputs
+logs/
+models/
+*.ulg
+*.bag
+*.db3
+
+# Large external workspaces cloned locally
+px4_ws/PX4-Autopilot/
+tools/Micro-XRCE-DDS-Agent/
+ros2_ws/src/px4_msgs/
+ros2_ws/src/px4_ros_com/
+
+# Local editor and machine state
+.vscode/
+.idea/
+.agents/
+.codex/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

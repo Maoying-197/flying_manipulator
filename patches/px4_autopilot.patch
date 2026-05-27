@@ -1,0 +1,81 @@
+diff --git a/ROMFS/px4fmu_common/init.d-posix/airframes/4022_gz_x500_arm b/ROMFS/px4fmu_common/init.d-posix/airframes/4022_gz_x500_arm
+new file mode 100644
+index 0000000000..a71e64063b
+--- /dev/null
++++ b/ROMFS/px4fmu_common/init.d-posix/airframes/4022_gz_x500_arm
+@@ -0,0 +1,63 @@
++#!/bin/sh
++#
++# @name Gazebo x500 with 3DoF arm
++#
++# @type Quadrotor
++#
++
++. ${R}etc/init.d/rc.mc_defaults
++
++PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
++PX4_GZ_WORLD=${PX4_GZ_WORLD:=default}
++PX4_SIM_MODEL=${PX4_SIM_MODEL:=x500_arm}
++PX4_GZ_MODEL_POSE=${PX4_GZ_MODEL_POSE:=1.20,-0.80,0.00,0,0,0}
++PX4_GZ_FOLLOW_OFFSET_X=${PX4_GZ_FOLLOW_OFFSET_X:=-1.4}
++PX4_GZ_FOLLOW_OFFSET_Y=${PX4_GZ_FOLLOW_OFFSET_Y:=-2.0}
++PX4_GZ_FOLLOW_OFFSET_Z=${PX4_GZ_FOLLOW_OFFSET_Z:=1.35}
++
++param set-default SIM_GZ_EN 1
++
++param set-default CA_AIRFRAME 0
++param set-default CA_ROTOR_COUNT 4
++
++param set-default CA_ROTOR0_PX 0.13
++param set-default CA_ROTOR0_PY 0.22
++param set-default CA_ROTOR0_KM  0.05
++
++param set-default CA_ROTOR1_PX -0.13
++param set-default CA_ROTOR1_PY -0.20
++param set-default CA_ROTOR1_KM  0.05
++
++param set-default CA_ROTOR2_PX 0.13
++param set-default CA_ROTOR2_PY -0.22
++param set-default CA_ROTOR2_KM -0.05
++
++param set-default CA_ROTOR3_PX -0.13
++param set-default CA_ROTOR3_PY 0.20
++param set-default CA_ROTOR3_KM -0.05
++
++param set-default SIM_GZ_EC_FUNC1 101
++param set-default SIM_GZ_EC_FUNC2 102
++param set-default SIM_GZ_EC_FUNC3 103
++param set-default SIM_GZ_EC_FUNC4 104
++
++param set-default SIM_GZ_EC_MIN1 150
++param set-default SIM_GZ_EC_MIN2 150
++param set-default SIM_GZ_EC_MIN3 150
++param set-default SIM_GZ_EC_MIN4 150
++
++param set-default SIM_GZ_EC_MAX1 1000
++param set-default SIM_GZ_EC_MAX2 1000
++param set-default SIM_GZ_EC_MAX3 1000
++param set-default SIM_GZ_EC_MAX4 1000
++
++param set-default MPC_THR_HOVER 0.68
++
++# SITL debug: avoid RC/GCS/offboard-loss failsafe immediately taking control
++# while validating the flying manipulator hover sequence.
++param set NAV_DLL_ACT 0
++param set NAV_RCL_ACT 1
++param set COM_RCL_EXCEPT 4
++param set COM_OF_LOSS_T 5.0
++param set COM_OBL_RC_ACT 5
++param set COM_ARM_WO_GPS 1
+diff --git a/ROMFS/px4fmu_common/init.d-posix/airframes/CMakeLists.txt b/ROMFS/px4fmu_common/init.d-posix/airframes/CMakeLists.txt
+index a2e2a4d290..96fb8e2e60 100644
+--- a/ROMFS/px4fmu_common/init.d-posix/airframes/CMakeLists.txt
++++ b/ROMFS/px4fmu_common/init.d-posix/airframes/CMakeLists.txt
+@@ -88,6 +88,7 @@ px4_add_romfs_files(
+ 	4019_gz_x500_gimbal
+ 	4020_gz_tiltrotor
+ 	4021_gz_x500_flow
++	4022_gz_x500_arm
+ 
+ 	6011_gazebo-classic_typhoon_h480
+ 	6011_gazebo-classic_typhoon_h480.post

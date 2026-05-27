@@ -1,0 +1,22 @@
+fast_mvp_task:
+  ros__parameters:
+    arm_sequence:
+      - stowed_pose
+      - deploy_pose
+      - pre_grasp_pose
+      - grasp_pose
+      - retract_pose
+    prefer_taught_preset_file: true
+    taught_preset_file: /home/chris/project/flying_manipulator/ros2_ws/src/fm_arm_control/config/taught_grasp_sequence.yaml
+    simulated_pick: true
+    cube_frame: cube
+    ee_frame: ee_link
+    target_name: target_box
+    target_position_m: [-0.35, 0.0, 0.035]
+    grasp_distance_threshold_m: 0.08
+    gazebo_attach_enabled: true
+    gazebo_attach_topic: /target_box/attach
+    gazebo_detach_topic: /target_box/detach
+    gripper_command_topic: /fm_gripper/command
+    attach_after_pose: grasp_pose
+    arm_controller_action: /arm_controller/follow_joint_trajectory

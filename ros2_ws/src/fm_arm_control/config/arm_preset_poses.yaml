@@ -1,0 +1,36 @@
+preset_poses_deg:
+  stowed_pose:
+    base_yaw: 0
+    shoulder_pitch: 0
+    elbow_pitch: 0
+    wrist_pitch: 0
+    gripper: open
+    duration_sec: 1.5
+  deploy_pose:
+    base_yaw: 0
+    shoulder_pitch: 0
+    elbow_pitch: 60
+    wrist_pitch: -30
+    gripper: open
+    duration_sec: 3.0
+  pre_grasp_pose:
+    base_yaw: 0
+    shoulder_pitch: 0
+    elbow_pitch: 20
+    wrist_pitch: 30
+    gripper: open
+    duration_sec: 2.5
+  grasp_pose:
+    base_yaw: 0
+    shoulder_pitch: 0
+    elbow_pitch: 30
+    wrist_pitch: 20
+    gripper: close
+    duration_sec: 2.0
+  retract_pose:
+    base_yaw: 0
+    shoulder_pitch: 0
+    elbow_pitch: 80
+    wrist_pitch: -60
+    gripper: close
+    duration_sec: 2.5
